@@ -1,0 +1,15 @@
+{
+  "name": "yehlab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "art": "node scripts/art.mjs",
+    "build": "npm run art && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.18.2",
+    "sharp": "^0.35.6"
+  }
+}

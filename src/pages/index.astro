@@ -1,0 +1,218 @@
+---
+import '../styles/site.css';
+
+const title = 'Yeh Labs: research, experiments and prototypes';
+const description = 'Yeh Labs builds with intent. We research the problem, run the experiment, make the first version early and keep the parts that work.';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const grades = [100, 70, 50, 35, 20, 10];
+
+// A leaf drawn on a 16 by 16 grid: the site mark, and the answer to a vague question.
+const glyph = [
+  '..............##', '..........#####.', '.......##.####..', '.....####.###...',
+  '....#####.##.#..', '...######.#.##..', '..#.#####..###..', '..##.###..####..',
+  '..###.#..#####..', '..####........#.', '..###..######...', '..##..######....',
+  '...#..#####.....', '...#...##.......', '.##.............', '##..............',
+];
+const cells = glyph.flatMap((row, y) => [...row].flatMap((c, x) => (c === '#' ? `M${x} ${y}h1v1h-1z` : []))).join('');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={new URL(base, Astro.site).href} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <meta name="theme-color" content="#dcddd8" />
+    <link rel="preload" href={`${base}fonts/redaction.woff2`} as="font" type="font/woff2" crossorigin />
+    {grades.map((g) => <link rel="preload" href={`${base}fonts/redaction-${g}.woff2`} as="font" type="font/woff2" crossorigin />)}
+    <script is:inline>
+      // Before first paint, so a saved dark page never flashes light.
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name=theme-color]').content = '#161715';
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="panel">
+      <header class="label">
+        <a class="mark" href={base} aria-label="Yeh Labs, home">
+          <svg viewBox="0 0 16 16" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d={cells} /></svg>
+          <span>Yeh Labs</span>
+        </a>
+        <nav aria-label="Main">
+          <a href="#questions">Questions</a>
+          <a href="#experiments">Experiments</a>
+          <a href="#contact">Contact</a>
+          <button class="theme" id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch between light and dark">
+            <svg viewBox="0 0 13 13" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM1 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM0 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM1 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1z" /></svg>
+          </button>
+        </nav>
+      </header>
+
+      <main id="main">
+        <section class="hero">
+          <div class="listener" role="img" aria-label="Portrait of a figure in large headphones and a glossy black jacket, looking straight at you, printed in dots">
+            <div class="f1"><i></i></div><div class="f2"></div><div class="f4"></div>
+          </div>
+          <h1><span>Still looking </span><span>into it, one </span><span>version at a time.</span></h1>
+        </section>
+
+        <section class="say">
+          <p>Yeh Labs builds with intent. We research the problem, run the experiment and make the first version early. Then we keep the parts that work.</p>
+          <div class="grown">
+            <div class="plate" id="plate" role="img" aria-label="A large leaf with pale veins, printed in black dots">
+              <div class="f1"></div><div class="f2"></div><div class="f4"></div><div class="f8"></div>
+              <canvas width="400" height="464"></canvas>
+            </div>
+            <button class="again" id="again" type="button">Grow another leaf</button>
+          </div>
+        </section>
+
+        <section class="ask" id="questions">
+          <div class="head">
+            <h2>A better question gets a better leaf</h2>
+            <p>Most of the work happens before the work. We write a request until it leaves nothing important to chance, then see what comes back.</p>
+          </div>
+          <figure class="vague">
+            <figcaption class="label">Asked loosely</figcaption>
+            <blockquote>Draw a leaf.</blockquote>
+            <div class="got"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" fill="currentColor" role="img" aria-label="A tiny, blocky leaf icon"><path d={cells} /></svg></div>
+          </figure>
+          <figure class="precise">
+            <figcaption class="label">Asked precisely</figcaption>
+            <blockquote>Grow a leaf from its stem. Let the side veins leave the midrib in loose pairs and arch towards the tip. Fill the rest with fine veins, each reaching for the nearest empty spot. Light it from the upper left. Print it in one ink.</blockquote>
+            <div class="got" role="img" aria-label="Close view of the detailed leaf, with veins and shadow"></div>
+          </figure>
+        </section>
+
+        <section class="work" id="experiments">
+          <div class="open">
+            <div class="intro">
+              <h2>Experiments</h2>
+              <p>The first three are the page you are reading. We needed a site, so we treated it as a problem.</p>
+            </div>
+
+            <article>
+              <div class="text">
+                <h3>A leaf that grows</h3>
+                <dl>
+                  <div><dt>Problem</dt><dd>We wanted a picture nobody else has, without a stock library.</dd></div>
+                  <div><dt>What we tried</dt><dd>Rules in place of a drawing. Thousands of points on the blade each pull the nearest vein towards them until the blade is full.</dd></div>
+                  <div><dt>What we kept</dt><dd>All of it. The button beside the large leaf grows a new one in your browser.</dd></div>
+                </dl>
+              </div>
+              <div class="show zoom" role="img" aria-label="Magnified leaf veins, each dot clearly visible"></div>
+            </article>
+          </div>
+
+          <article>
+            <div class="text">
+              <h3>Grey without grey</h3>
+              <dl>
+                <div><dt>Problem</dt><dd>One ink has no shades, and a leaf is mostly shade.</dd></div>
+                <div><dt>What we tried</dt><dd>The same crop printed three ways: a hard cut, a repeating pattern, and a method that passes each dot’s error on to its neighbours.</dd></div>
+                <div><dt>What we kept</dt><dd>The third. It holds the light and still looks printed.</dd></div>
+              </dl>
+            </div>
+            <div class="show inks">
+              {[['threshold', 'Cut'], ['ordered', 'Pattern'], ['atkinson', 'Passed on']].map(([k, name]) => (
+                <figure><i class={`ink-${k}`} role="img" aria-label={`Leaf detail, ${name.toLowerCase()} method`}></i><figcaption class="label">{name}</figcaption></figure>
+              ))}
+            </div>
+          </article>
+
+          <article>
+            <div class="text">
+              <h3>A headline that comes into focus</h3>
+              <dl>
+                <div><dt>Problem</dt><dd>Electronic paper redraws itself in passes. Ordinary screens just appear.</dd></div>
+                <div><dt>What we tried</dt><dd>Redaction, a typeface cut in seven grades from ruined to clean, stepped through in under a second.</dd></div>
+                <div><dt>What we kept</dt><dd>One pass when the page opens, then the words hold still. If your device asks for less motion, it skips straight to the end.</dd></div>
+              </dl>
+            </div>
+            <div class="show grades" aria-hidden="true">
+              {grades.map((g) => <span style={`font-family:'Redaction ${g}'`}>Look closer</span>)}
+              <span style="font-family:Redaction">Look closer</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="contact" id="contact">
+          <h2>Bring us a problem</h2>
+          <p>A rough one is fine. Tell us what is stuck and what you have already tried.</p>
+          <a href="mailto:hello@yehlab.com">hello@yehlab.com</a>
+          <div class="desk" role="img" aria-label="A desk surrounded by six screens full of code, documents and a calendar, printed in dots"></div>
+        </section>
+      </main>
+
+      <footer class="label"><span>Yeh Labs</span><span>One ink, three typefaces, no tracking</span></footer>
+    </div>
+
+    <script>
+      import { grow, shade, shrink, atkinson } from '../lib/leaf.js';
+
+      import { liven } from '../lib/listener.js';
+
+      liven(document.querySelector('.listener')!);
+
+      const plate = document.getElementById('plate')!;
+      const button = document.getElementById('again')!;
+      const canvas = plate.querySelector('canvas')!;
+      const ctx = canvas.getContext('2d')!;
+      const W = canvas.width, H = canvas.height;
+      const calm = matchMedia('(prefers-reduced-motion: reduce)');
+      const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+      let current: Float32Array | undefined;
+      let busy = false;
+
+      function print(gray: Float32Array, n: number) {
+        const s = n === 1 ? { gray, w: W, h: H } : shrink(gray, W, H, n);
+        const bits = atkinson(s.gray, s.w, s.h);
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = getComputedStyle(plate).color;
+        for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) if (bits[y * s.w + x]) ctx.fillRect(x * n, y * n, n, n);
+      }
+
+      button.addEventListener('click', async () => {
+        if (busy) return;
+        busy = true;
+        button.setAttribute('aria-disabled', 'true');
+        await wait(20); // let the pressed state paint before the heavy work
+        const next = shade(grow((Math.random() * 2 ** 32) >>> 0), W, H);
+        if (!calm.matches && current) for (const n of [2, 4, 8]) { print(current, n); await wait(90); }
+        current = next;
+        for (const n of calm.matches ? [1] : [8, 4, 2, 1]) {
+          print(next, n);
+          plate.classList.add('live');
+          if (n > 1) await wait(190);
+        }
+        button.removeAttribute('aria-disabled');
+        busy = false;
+      });
+
+      const root = document.documentElement;
+      const theme = document.getElementById('theme')!;
+      const isDark = () => root.dataset.theme === 'dark';
+      theme.setAttribute('aria-pressed', String(isDark()));
+      theme.addEventListener('click', () => {
+        const dark = !isDark();
+        if (dark) root.dataset.theme = 'dark';
+        else delete root.dataset.theme;
+        theme.setAttribute('aria-pressed', String(dark));
+        document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = dark ? '#161715' : '#dcddd8';
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+        if (current) print(current, 1); // the grown leaf is drawn in the page's ink
+      });
+    </script>
+  </body>
+</html>

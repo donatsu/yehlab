@@ -1,0 +1,13 @@
+node_modules
+dist
+.astro
+.DS_Store
+*.swp
+.claude
+
+# The repository is public. These stay on this computer only.
+# Working notes, original pictures and the desk photo, which shows readable work screens.
+ROADMAP.md
+reference
+src/art
+scripts/desk-scrub.py
