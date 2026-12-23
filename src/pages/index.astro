@@ -39,6 +39,25 @@ const cells = glyph.flatMap((row, y) => [...row].flatMap((c, x) => (c === '#' ? 
           document.querySelector('meta[name=theme-color]').content = '#161715';
         }
       } catch {}
+      // Some phone browsers enlarge the page as their bars slide away, which would make
+      // every full screen and its picture grow mid-scroll. So measure once and keep it,
+      // until the phone is turned or the window really changes.
+      if (navigator.maxTouchPoints > 0) {
+        const root = document.documentElement;
+        let width = 0, height = 0;
+        const pin = () => {
+          if (innerWidth === width && Math.abs(innerHeight - height) < 200) return;
+          [width, height] = [innerWidth, innerHeight];
+          const ruler = document.createElement('div');
+          ruler.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100svh';
+          root.append(ruler);
+          const screen = ruler.offsetHeight;
+          ruler.remove();
+          if (screen) root.style.setProperty('--screen', screen + 'px');
+        };
+        pin();
+        addEventListener('resize', pin);
+      }
     </script>
   </head>
   <body>

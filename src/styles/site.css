@@ -9,6 +9,7 @@
 @font-face { font-family: 'Departure Mono'; src: url(/fonts/departure-mono.woff2) format('woff2'); font-display: swap; }
 
 :root {
+  --screen: 100svh; /* one full screen; phones pin it on load, see index.astro */
   color-scheme: light;
   --paper: #dcddd8;
   --ink: #161715;
@@ -83,7 +84,7 @@ html:not(.js) .theme { display: none; }
 .mark svg { width: 26px; height: 26px; }
 
 /* Hero */
-.hero { position: relative; overflow: hidden; min-height: clamp(810px, calc(100svh - 90px), 900px); display: flex; flex-direction: column; justify-content: flex-end; padding-block: 40px var(--gutter); }
+.hero { position: relative; overflow: hidden; min-height: clamp(810px, calc(var(--screen) - 90px), 900px); display: flex; flex-direction: column; justify-content: flex-end; padding-block: 40px var(--gutter); }
 .hero h1 { position: relative; z-index: 2; font-size: clamp(50px, 9.4vw, 158px); line-height: 1; letter-spacing: -0.025em; pointer-events: none; }
 .hero h1 span { display: block; width: fit-content; background: var(--paper); padding: 0 0.12em 0.06em 0; }
 .plate { position: relative; width: 600px; height: 696px; }
@@ -197,7 +198,7 @@ html:not(.js) .again { display: none; }
 .panel > footer { padding: 18px var(--gutter); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; }
 
 @media (max-width: 1240px), (max-height: 880px) {
-  .hero { min-height: clamp(630px, calc(100svh - 90px), 810px); }
+  .hero { min-height: clamp(630px, calc(var(--screen) - 90px), 810px); }
   .listener { width: 450px; height: 600px; }
 }
 @media (max-width: 1240px) {
@@ -247,8 +248,8 @@ html:not(.js) .again { display: none; }
 
 /* Full screens: every section fills the window and grows if its content needs more. */
 :root { --pad: clamp(8px, 1vw, 14px); }
-.hero { min-height: max(630px, calc(100svh - var(--pad) - 64px)); }
-.say, .ask, .work .open, .work article { min-height: 100svh; }
+.hero { min-height: max(630px, calc(var(--screen) - var(--pad) - 64px)); }
+.say, .ask, .work .open, .work article { min-height: var(--screen); }
 .ask { grid-template-rows: auto 1fr; }
 .ask .got { flex: 1; height: auto; min-height: 240px; margin-top: 0; }
 .work { padding-top: 0; }
@@ -258,8 +259,8 @@ html:not(.js) .again { display: none; }
 .work h3 { font-size: clamp(30px, 3.6vw, 56px); }
 .work .zoom { min-height: 0; }
 .inks i { background-size: 400px 928px; }
-.grades span { font-size: clamp(44px, min(6.4vw, 11svh), 112px); }
-.contact { min-height: calc(100svh - 66px - var(--pad)); grid-template-rows: 1fr auto auto; padding-block: clamp(40px, 6vw, 88px); }
+.grades span { font-size: clamp(44px, min(6.4vw, calc(var(--screen) * 0.11)), 112px); }
+.contact { min-height: calc(var(--screen) - 66px - var(--pad)); grid-template-rows: 1fr auto auto; padding-block: clamp(40px, 6vw, 88px); }
 .contact .desk { align-self: end; }
 
 @media (max-height: 800px) and (min-width: 901px) {
@@ -273,7 +274,7 @@ html:not(.js) .again { display: none; }
   .listener { width: 900px; height: 1200px; }
 }
 @media (max-width: 900px) {
-  .hero { min-height: calc(100svh - var(--pad) - 64px); }
+  .hero { min-height: calc(var(--screen) - var(--pad) - 64px); }
   .say { grid-template-rows: auto 1fr; }
   .ask { grid-template-rows: auto; }
   .work article { grid-template-rows: auto 1fr; }
@@ -295,11 +296,13 @@ html:not(.js) .again { display: none; }
 /* Phones and tablets: the portrait starts under the menu and takes all the height the
    headline leaves. The print keeps its dot size; only its lower edge is cropped. */
 @media (max-width: 900px) {
-  .listener { --w: 450px; --h: 600px; flex: 1 1 auto; width: auto; height: auto; min-height: 340px; margin: 0 calc(var(--gutter) * -1); overflow: hidden; }
-  .listener > div { inset: auto; width: var(--w); height: var(--h); left: calc(50% - var(--w) * 0.55); top: max(0px, 100% - var(--h)); }
+  .listener { container-type: size; flex: 1 1 0; width: auto; height: auto; min-height: 340px; margin: 0 calc(var(--gutter) * -1); overflow: hidden; }
+  .listener > div { --w: 450px; --h: 600px; inset: auto; width: var(--w); height: var(--h); left: calc(50% - var(--w) * 0.55); top: max(0px, 100% - var(--h)); }
 }
-@media (max-width: 900px) and (min-height: 860px) {
-  .listener { --w: 600px; --h: 800px; }
+/* The larger print is chosen by the room it has, never by the window height: on phones
+   the window grows as the toolbar shrinks, and the portrait would jump while scrolling. */
+@container (min-height: 620px) or (min-width: 600px) {
+  .listener > div { --w: 600px; --h: 800px; }
 }
 @media (max-width: 374px) {
   .panel > header { font-size: 11px; }
