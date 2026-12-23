@@ -48,7 +48,8 @@ const cells = glyph.flatMap((row, y) => [...row].flatMap((c, x) => (c === '#' ? 
         const root = document.documentElement;
         let width = 0, height = 0;
         const pin = () => {
-          if (innerWidth === width && Math.abs(innerHeight - height) < 200) return;
+          const typing = document.activeElement?.tagName === 'INPUT'; // a phone keyboard is not a new screen
+          if (innerWidth === width && (typing || Math.abs(innerHeight - height) < 200)) return;
           [width, height] = [innerWidth, innerHeight];
           const ruler = document.createElement('div');
           ruler.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100svh';
@@ -84,6 +85,16 @@ const cells = glyph.flatMap((row, y) => [...row].flatMap((c, x) => (c === '#' ? 
         <section class="hero">
           <div class="listener" role="img" aria-label="Portrait of a figure in large headphones and a glossy black jacket, looking straight at you, printed in dots">
             <div class="f1"><i></i></div><div class="f2"></div><div class="f4"></div>
+          </div>
+          <div class="term" id="term" role="group" aria-label="yehlab-cli, a small terminal">
+            <div class="bar" aria-hidden="true"><span>yehlab-cli</span></div>
+            <div class="screen">
+              <div class="out" role="log" aria-live="off"></div>
+              <form>
+                <span class="dim" aria-hidden="true">~ %&nbsp;</span>
+                <span class="line"><input type="text" aria-label="Type a command, or help" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" /></span>
+              </form>
+            </div>
           </div>
           <h1><span>Still looking </span><span>into it, one </span><span>version at a time.</span></h1>
         </section>
@@ -183,8 +194,9 @@ const cells = glyph.flatMap((row, y) => [...row].flatMap((c, x) => (c === '#' ? 
       import { grow, shade, shrink, atkinson } from '../lib/leaf.js';
 
       import { liven } from '../lib/listener.js';
+      import { terminal } from '../lib/terminal.js';
 
-      liven(document.querySelector('.listener')!);
+      const blink = liven(document.querySelector('.listener')!);
 
       const plate = document.getElementById('plate')!;
       const button = document.getElementById('again')!;
@@ -224,18 +236,23 @@ const cells = glyph.flatMap((row, y) => [...row].flatMap((c, x) => (c === '#' ? 
       const root = document.documentElement;
       const theme = document.getElementById('theme')!;
       const themes = ['light', 'dark', 'blue'];
-      const next = () => themes[(themes.indexOf(root.dataset.theme ?? 'light') + 1) % themes.length];
+      const shown = () => root.dataset.theme ?? 'light';
+      const next = () => themes[(themes.indexOf(shown()) + 1) % themes.length];
       const name = () => { theme.title = `Switch to ${next()}`; theme.setAttribute('aria-label', theme.title); };
       name();
-      theme.addEventListener('click', () => {
-        const chosen = next();
+      const setTheme = (chosen: string) => {
         if (chosen === 'light') delete root.dataset.theme;
         else root.dataset.theme = chosen;
         name();
-        document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = getComputedStyle(root).getPropertyValue('--paper').trim();
+        const paper = getComputedStyle(root).getPropertyValue('--paper').trim();
+        document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = paper;
+        document.querySelectorAll('[data-paper]').forEach((fact) => (fact.textContent = paper));
         try { localStorage.setItem('theme', chosen); } catch {}
         if (current) print(current, 1); // the grown leaf is drawn in the page's ink
-      });
+      };
+      theme.addEventListener('click', () => setTheme(next()));
+
+      terminal(document.getElementById('term')!, { themes, theme: shown, setTheme, blink });
     </script>
   </body>
 </html>

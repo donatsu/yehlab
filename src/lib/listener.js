@@ -27,4 +27,5 @@ export function liven(portrait) {
       await wait(between(2800, 7000));
     }
   })();
+  return blink;
 }
