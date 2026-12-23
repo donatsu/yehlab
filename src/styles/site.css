@@ -29,7 +29,7 @@
   --pixel: 'Departure Mono', ui-monospace, Menlo, monospace;
   --gutter: clamp(18px, 3.4vw, 48px);
 }
-:root[data-theme='dark'] {
+:root:is([data-theme='dark'], [data-theme='blue']) {
   color-scheme: dark;
   --desk: url(/art/desk-640-light.png);
   --desk-small: url(/art/desk-320-light.png);
@@ -45,6 +45,16 @@
   --listener-eyes: url(/art/listener-eyes-dark.png);
   --listener-2: url(/art/listener-2-dark.png);
   --listener-4: url(/art/listener-4-dark.png);
+}
+/* The blue of a 1990s error screen. Same pale ink as dark mode, so it shares those prints;
+   only pictures that contain the paper colour itself need their own. */
+:root[data-theme='blue'] {
+  --paper: #0000aa;
+  --mid: #aeb4e6;
+  --faint: #4a50c8;
+  --listener-eyes: url(/art/listener-eyes-blue.png);
+  --desk: url(/art/desk-640-blue.png);
+  --desk-small: url(/art/desk-320-blue.png);
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -242,9 +252,9 @@ html:not(.js) .again { display: none; }
 .ink-threshold { background-image: url(/art/ink-threshold-light.png); }
 .ink-ordered { background-image: url(/art/ink-ordered-light.png); }
 .ink-atkinson { background-image: url(/art/ink-atkinson-light.png); }
-[data-theme='dark'] .ink-threshold { background-image: url(/art/ink-threshold-dark.png); }
-[data-theme='dark'] .ink-ordered { background-image: url(/art/ink-ordered-dark.png); }
-[data-theme='dark'] .ink-atkinson { background-image: url(/art/ink-atkinson-dark.png); }
+:is([data-theme='dark'], [data-theme='blue']) .ink-threshold { background-image: url(/art/ink-threshold-dark.png); }
+:is([data-theme='dark'], [data-theme='blue']) .ink-ordered { background-image: url(/art/ink-ordered-dark.png); }
+:is([data-theme='dark'], [data-theme='blue']) .ink-atkinson { background-image: url(/art/ink-atkinson-dark.png); }
 
 /* Full screens: every section fills the window and grows if its content needs more. */
 :root { --pad: clamp(8px, 1vw, 14px); }

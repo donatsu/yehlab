@@ -4,14 +4,14 @@ import sharp from 'sharp';
 import { portrait, sway } from './portrait.mjs';
 import { grow, shade, shrink, threshold, ordered, atkinson } from '../src/lib/leaf.js';
 
-const INKS = { light: [0x16, 0x17, 0x15], dark: [0xdc, 0xdd, 0xd8] };
+const BLACK = [0x16, 0x17, 0x15], PALE = [0xdc, 0xdd, 0xd8], BLUE = [0x00, 0x00, 0xaa];
+const COLOURS = { light: { ink: BLACK, paper: PALE }, dark: { ink: PALE, paper: BLACK } };
 await mkdir('public/art', { recursive: true });
 
-async function print(name, bits, w, h, modes = ['light', 'dark'], opaque = false) {
+async function print(name, bits, w, h, modes = ['light', 'dark'], opaque = false, colours = COLOURS) {
   for (const mode of modes) {
-    const ink = INKS[mode];
+    const { ink, paper } = colours[mode];
     const px = Buffer.alloc(w * h * 4);
-    const paper = INKS[mode === 'light' ? 'dark' : 'light'];
     bits.forEach((on, i) => (on || opaque) && px.set([...(on ? ink : paper), 255], i * 4));
     await sharp(px, { raw: { width: w, height: h, channels: 4 } })
       .png({ palette: true, colours: 2, compressionLevel: 9 })
@@ -83,6 +83,8 @@ for (const mode of ['light', 'dark']) {
       }
   });
   await print('listener-eyes', lid, eyes.w, eyes.h * blink.length, [mode], true);
+  // The blue theme shares the dark prints, but the lids are opaque and need its paper.
+  if (mode === 'dark') await print('listener-eyes', lid, eyes.w, eyes.h * blink.length, ['blue'], true, { blue: { ink: PALE, paper: BLUE } });
   for (const n of [2, 4]) { const s = ink(open, mode, n); await print(`listener-${n}`, s.bits, s.w, s.h, [mode]); }
 }
 
@@ -110,6 +112,7 @@ for (const w of [640, 320]) {
   }
   // The Contact block is inverted, so its light and dark prints swap places too.
   await print(`desk-${w}`, atkinson(paper, w, h), w, h, ['light']);
+  await print(`desk-${w}`, atkinson(paper, w, h), w, h, ['blue'], false, { blue: { ink: BLUE } });
   await print(`desk-${w}`, atkinson(lit, w, h).map((x) => 1 - x), w, h, ['dark']);
   console.log(`desk ${w} x ${h}`);
 }
