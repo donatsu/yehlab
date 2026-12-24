@@ -366,7 +366,8 @@ html:not(.js) .term { display: none; }
 @media (max-width: 1240px), (max-height: 880px) { .term { width: min(560px, 100% - 470px); } }
 @media (min-width: 1700px) and (min-height: 1290px) { .term { width: 660px; flex-basis: 380px; } }
 @media (max-width: 900px) {
-  .term { flex: none; height: 238px; width: 100%; margin: 0 0 18px; }
+  /* A small window resting on the picture, so the headline follows the picture directly. */
+  .term { --tall: 238px; flex: none; height: var(--tall); min-height: 0; width: 400px; margin: calc(-16px - var(--tall)) 0 32px; }
   .term .screen { padding: 6px 10px; }
   .term .card { gap: 16px; padding: 2px 0; }
 }
@@ -376,7 +377,21 @@ html:not(.js) .term { display: none; }
   .term .screen { padding-block: 6px; }
   .term .card { padding: 2px 0; }
 }
-@media (max-width: 350px) { .term .card svg { display: none; } }
+@media (max-width: 600px) {
+  /* Shorter phones get a shorter window, so it never covers the face. */
+  .term { --tall: clamp(87px, var(--screen) - 480px, 158px); width: 226px; font-size: 11px; line-height: 15px; }
+  .term .bar { height: 22px; padding: 4px; }
+  .term .bar span { line-height: 11px; padding: 0 8px; }
+  .term .screen { padding: 5px 8px; }
+  .term .card { gap: 10px; }
+  .term .card svg { width: 56px; height: 56px; }
+  .term .tap { position: relative; }
+  .term .tap::after { content: ''; position: absolute; inset: -5px -6px; } /* easier to hit with a thumb */
+  .term .line { height: 15px; }
+  .term .line::after { height: 12px; bottom: 1px; }
+  /* iPhones zoom in on any field with text under 16px, so it stays 16.5px and is drawn smaller. */
+  .term input { width: 150%; height: 150%; font-size: 16.5px; scale: 0.6667; transform-origin: 0 0; }
+}
 
 /* Tall windows. A section fills the screen only as far as its pictures can carry it, so no
    screen is half empty: in between, the next section simply starts earlier. */
