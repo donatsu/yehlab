@@ -65,6 +65,7 @@ const cells = glyph.flatMap((row, y) => [...row].flatMap((c, x) => (c === '#' ? 
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <div class="tower" aria-hidden="true"><div></div></div>
     <div class="panel">
       <header class="label">
         <a class="mark" href={base} aria-label="Yeh Labs, home">
@@ -193,9 +194,11 @@ const cells = glyph.flatMap((row, y) => [...row].flatMap((c, x) => (c === '#' ? 
     <script>
       import { grow, shade, shrink, atkinson } from '../lib/leaf.js';
 
+      import { glide } from '../lib/glide.js';
       import { liven } from '../lib/listener.js';
       import { terminal } from '../lib/terminal.js';
 
+      glide(document.querySelector('.tower')!);
       const blink = liven(document.querySelector('.listener')!);
 
       const plate = document.getElementById('plate')!;

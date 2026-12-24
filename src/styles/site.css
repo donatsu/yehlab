@@ -13,7 +13,7 @@
   color-scheme: light;
   --paper: #dcddd8;
   --ink: #161715;
-  --mid: #555752;
+  --mid: #4b4d48;
   --faint: #b4b6b0;
   --leaf-1: url(/art/leaf-1-light.png);
   --leaf-2: url(/art/leaf-2-light.png);
@@ -23,6 +23,9 @@
   --listener-eyes: url(/art/listener-eyes-light.png);
   --listener-2: url(/art/listener-2-light.png);
   --listener-4: url(/art/listener-4-light.png);
+  --listener-back: url(/art/listener-back-light.png);
+  --tower: url(/art/tower-960-light.png);
+  --tower-small: url(/art/tower-560-light.png);
   --desk: url(/art/desk-640-dark.png);
   --desk-small: url(/art/desk-320-dark.png);
   --display: Redaction, 'Iowan Old Style', Georgia, serif;
@@ -45,6 +48,9 @@
   --listener-eyes: url(/art/listener-eyes-dark.png);
   --listener-2: url(/art/listener-2-dark.png);
   --listener-4: url(/art/listener-4-dark.png);
+  --listener-back: url(/art/listener-back-dark.png);
+  --tower: url(/art/tower-960-dark.png);
+  --tower-small: url(/art/tower-560-dark.png);
 }
 /* The blue of a 1990s error screen. Same pale ink as dark mode, so it shares those prints;
    only pictures that contain the paper colour itself need their own. */
@@ -53,6 +59,9 @@
   --mid: #aeb4e6;
   --faint: #4a50c8;
   --listener-eyes: url(/art/listener-eyes-blue.png);
+  --listener-back: url(/art/listener-back-blue.png);
+  --tower: url(/art/tower-960-blue.png);
+  --tower-small: url(/art/tower-560-blue.png);
   --desk: url(/art/desk-640-blue.png);
   --desk-small: url(/art/desk-320-blue.png);
 }
@@ -63,7 +72,6 @@ body {
   margin: 0;
   padding: clamp(8px, 1vw, 14px);
   color: var(--ink);
-  background: var(--paper);
   font: 18px/1.55 Literata, 'Iowan Old Style', Georgia, serif;
 }
 ::selection { background: var(--ink); color: var(--paper); }
@@ -97,7 +105,7 @@ html:not(.js) .theme { display: none; }
 .hero { position: relative; overflow: hidden; min-height: clamp(810px, calc(var(--screen) - 90px), 900px); display: flex; flex-direction: column; justify-content: flex-end; padding-block: 40px var(--gutter); }
 .hero h1 { position: relative; z-index: 2; font-size: clamp(50px, 9.4vw, 158px); line-height: 1; letter-spacing: -0.025em; pointer-events: none; }
 /* The left padding covers the rougher grades, which stick out and would leave specks behind. */
-.hero h1 span { display: block; width: fit-content; background: var(--paper); padding: 0 0.12em 0.06em 0.08em; margin-left: -0.08em; }
+.hero h1 span { display: block; width: fit-content; padding: 0 0.12em 0.06em 0.08em; margin-left: -0.08em; }
 .plate { position: relative; width: 600px; height: 696px; }
 .plate > * { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; background-size: 100% 100%; }
 .plate .f1 { background-image: var(--leaf-1); }
@@ -147,7 +155,7 @@ html:not(.js) .again { display: none; }
 .say p { font: clamp(27px, 3.5vw, 56px)/1.18 var(--display); letter-spacing: -0.01em; text-wrap: pretty; padding-bottom: clamp(40px, 5vw, 80px); }
 .listener { position: absolute; z-index: 1; right: 0; bottom: 0; width: 600px; height: 800px; }
 .listener > * { position: absolute; inset: 0; background-size: 100% 100%; image-rendering: pixelated; }
-.listener .f1 { background-image: var(--listener-1); background-size: 100% 1600%; background-position: 0 0; }
+.listener .f1 { background-image: var(--listener-1), var(--listener-back); background-size: 100% 1600%; background-position: 0 0; }
 /* Eyelids sit over the eyes; the box matches "eyes" in scripts/art.mjs. */
 .listener i { display: none; position: absolute; left: 44.6667%; top: 23%; width: 24%; height: 7.5%; background: var(--listener-eyes) 0 0 / 100% 200%; image-rendering: pixelated; }
 .listener i.half { display: block; }
@@ -228,7 +236,7 @@ html:not(.js) .again { display: none; }
   .hero { min-height: 0; padding-top: 0; }
   .listener { position: relative; right: auto; width: 300px; height: 400px; margin: 24px auto 0; }
   .again { right: auto; left: 0; }
-  .hero h1 { font-size: clamp(32px, 11vw, 112px); }
+  .hero h1 { font-size: clamp(29px, 9.6vw, 92px); }
   .say { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .say p { padding-bottom: 28px; }
   .say { overflow: hidden; }
@@ -326,7 +334,7 @@ html:not(.js) .again { display: none; }
 
 /* The longer headline sits beside the portrait, not across it. */
 @media (min-width: 901px) {
-  .hero h1 { font-size: clamp(58px, 6.8vw, 128px); line-height: 1.04; }
+  .hero h1 { font-size: clamp(48px, 5.6vw, 106px); line-height: 1.06; }
 }
 
 /* yehlab-cli: a small working terminal above the headline. */
@@ -399,3 +407,17 @@ html:not(.js) .term { display: none; }
   .term { flex: none; height: 300px; width: 100%; }
 }
 @container (min-width: 1100px) and (min-height: 620px) { .listener > div { --w: 900px; --h: 1200px; } }
+
+/* The tower: a pale print behind the whole page, moved by glide.js. Sizes are whole multiples of
+   its dots and never depend on the window height, so nothing zooms when a phone's bars slide away. */
+.tower { --w: 1920px; --h: 1932px; position: fixed; z-index: -1; inset: 0 0 auto; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; }
+.tower > div { position: absolute; top: 0; left: min(0px, 53% - var(--w) * 0.4); width: var(--w); height: var(--h); background: var(--tower) 0 0 / 100% 100%; image-rendering: pixelated; will-change: transform; }
+@media (min-width: 1560px), (min-height: 1700px) { .tower { --w: 2880px; --h: 2898px; } }
+@media (min-width: 2700px), (min-height: 2700px) { .tower { --w: 3840px; --h: 3864px; } }
+@media (max-width: 900px) and (max-height: 1050px) {
+  .tower { --w: 1120px; --h: 1128px; }
+  .tower > div { left: min(0px, 50% - var(--w) * 0.4); background-image: var(--tower-small); }
+}
+/* The large experiment pictures keep their own clean sheet of paper. */
+.work .show { background-color: var(--paper); }
+@media print { .tower { display: none; } }

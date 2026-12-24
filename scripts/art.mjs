@@ -2,6 +2,7 @@
 import { mkdir } from 'node:fs/promises';
 import sharp from 'sharp';
 import { portrait, sway } from './portrait.mjs';
+import { printTower } from './tower.mjs';
 import { grow, shade, shrink, threshold, ordered, atkinson } from '../src/lib/leaf.js';
 
 const BLACK = [0x16, 0x17, 0x15], PALE = [0xdc, 0xdd, 0xd8], BLUE = [0x00, 0x00, 0xaa];
@@ -67,6 +68,12 @@ const blink = [];
 for (const paint of lids) blink.push(await portrait(file, pw, ph, { gaps, paint }));
 const eyes = { x: 134, y: 92, w: 72, h: 30 }; // also in site.css
 
+// The figure's outline in plain paper, one frame per step, so the tower never shows through.
+const outline = Uint8Array.from(open.cover, (c) => (c > 0.5 ? 1 : 0));
+const back = new Uint8Array(pw * ph * steps);
+for (let n = 0; n < steps; n++) back.set(sway(outline, pw, ph, n / steps), n * pw * ph);
+await print('listener-back', back, pw, ph * steps, ['light', 'dark', 'blue'], false, { light: { ink: PALE }, dark: { ink: BLACK }, blue: { ink: BLUE } });
+
 for (const mode of ['light', 'dark']) {
   const rest = ink(open, mode).bits;
   const sheet = new Uint8Array(pw * ph * steps);
@@ -116,3 +123,8 @@ for (const w of [640, 320]) {
   await print(`desk-${w}`, atkinson(lit, w, h).map((x) => 1 - x), w, h, ['dark']);
   console.log(`desk ${w} x ${h}`);
 }
+
+// The tower behind the page, in an ink close to the paper so text stays easy to read.
+await printTower('src/art/tower.jpg', [960, 560], print, {
+  light: { ink: [0xc3, 0xc4, 0xbe] }, dark: { ink: [0x30, 0x32, 0x2e] }, blue: { ink: [0x24, 0x28, 0xbc] },
+});
