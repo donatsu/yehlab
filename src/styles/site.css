@@ -337,21 +337,37 @@ html:not(.js) .again { display: none; }
   .hero h1 { font-size: clamp(48px, 5.6vw, 106px); line-height: 1.06; }
 }
 
-/* yehlab-cli: a small working terminal above the headline. */
-.term { position: relative; z-index: 2; display: flex; flex-direction: column; flex: 0 1 300px; min-height: 210px; width: min(560px, 100% - 620px); border: 2px solid var(--ink); background: var(--paper); font: 16.5px/22px var(--pixel); }
-html:not(.js) .term { display: none; }
-.term .bar { flex: none; height: 32px; padding: 5px; border-bottom: 2px solid var(--ink); display: flex; justify-content: center; background: repeating-linear-gradient(var(--ink) 0 2px, transparent 2px 4px) content-box; }
-.term .bar span { background: var(--paper); padding: 0 12px; line-height: 20px; }
-.term .screen { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 14px; cursor: text; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; overflow-wrap: anywhere; }
+/* yehlab-cli: a small working terminal, printed on the front of a cube that cube.js turns.
+   The front lies in the page itself and the rest of the cube behind it, so the front is never enlarged. */
+.cube { --side: 320px; position: relative; z-index: 2; flex: none; width: var(--side); height: var(--side); perspective: 1100px; }
+.cube .body { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 50% calc(var(--side) / -2); }
+.term, .side { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.side { --turn: rotateY(90deg); display: flex; flex-direction: column; overflow: hidden; border: 2px solid var(--ink); background: var(--paper); font: 16.5px/22px var(--pixel); transform: translateZ(calc(var(--side) / -2)) var(--turn) translateZ(calc(var(--side) / 2)); }
+.side i { flex: 1; image-rendering: pixelated; }
+.leaf-side i { background: var(--leaf-4) center / 200px 232px no-repeat; }
+.tower-side { --turn: rotateY(180deg); }
+.tower-side i { background: var(--ink); -webkit-mask: var(--tower-small) calc(var(--side) / 2 - 226px) -14px / 560px 564px no-repeat; mask: var(--tower-small) calc(var(--side) / 2 - 226px) -14px / 560px 564px no-repeat; }
+.eyes-side { --turn: rotateY(-90deg); }
+.eyes-side i { background: var(--listener-1) calc(var(--side) / 2 - 340px) calc(var(--side) / 2 - 232px) / 600px 12800px no-repeat; }
+.lid { --turn: rotateX(90deg); align-items: center; justify-content: center; }
+.lid svg { width: 60%; height: 60%; }
+.term { display: flex; flex-direction: column; border: 2px solid var(--ink); background: var(--paper); font: 16.5px/22px var(--pixel); }
+html:not(.js) .cube { display: none; }
+.cube .bar { flex: none; height: 32px; padding: 5px; border-bottom: 2px solid var(--ink); display: flex; justify-content: center; background: repeating-linear-gradient(var(--ink) 0 2px, transparent 2px 4px) content-box; }
+.cube .bar span { background: var(--paper); padding: 0 12px; line-height: 20px; }
+.term .screen { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 12px; cursor: text; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; overflow-wrap: anywhere; }
+/* The smallest cubes have room for the words only. */
+.term .screen { container-type: inline-size; }
+@container (max-width: 145px) { .term .card svg { display: none; } }
 .term .dim { color: var(--mid); }
-.term .card { display: flex; gap: 20px; align-items: center; padding: 8px 0; }
+.term .card { display: flex; gap: 14px; align-items: center; padding: 8px 0; }
 .term .card svg { flex: none; width: 96px; height: 96px; }
 .term .fact { display: grid; grid-template-columns: 8ch 1fr; }
 .term .row { display: grid; grid-template-columns: 9ch 1fr; }
 .term .row > button { justify-self: start; }
 .term .tap { font: inherit; min-height: 0; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
 .term .tap:hover { background: var(--ink); color: var(--paper); }
-.term .leaf { width: 132px; height: 153px; margin: 6px 0; background: var(--ink); -webkit-mask: var(--dots) 0 0 / 100% 100%; mask: var(--dots) 0 0 / 100% 100%; image-rendering: pixelated; }
+.term .leaf { width: min(132px, 100%); aspect-ratio: 132 / 153; margin: 6px 0; background: var(--ink); -webkit-mask: var(--dots) 0 0 / 100% 100%; mask: var(--dots) 0 0 / 100% 100%; image-rendering: pixelated; }
 .term form { display: flex; visibility: hidden; }
 .term form.ready, .term form:focus-within { visibility: visible; }
 .term .line { position: relative; flex: 1; height: 22px; }
@@ -363,28 +379,29 @@ html:not(.js) .term { display: none; }
   .term form:focus-within .line::after { animation: cursor 1.1s step-end infinite; }
 }
 @keyframes cursor { 50% { visibility: hidden; } }
-@media (max-width: 1240px), (max-height: 880px) { .term { width: min(560px, 100% - 470px); } }
-@media (min-width: 1700px) and (min-height: 1290px) { .term { width: 660px; flex-basis: 380px; } }
-@media (max-width: 900px) {
-  /* A small window resting on the picture, so the headline follows the picture directly. */
-  .term { --tall: 238px; flex: none; height: var(--tall); min-height: 0; width: 400px; margin: calc(-16px - var(--tall)) 0 32px; }
-  .term .screen { padding: 6px 10px; }
-  .term .card { gap: 16px; padding: 2px 0; }
-}
 @media (min-width: 901px) { .hero h1 { margin-top: clamp(28px, 2.6vw, 44px); } }
-@media (min-width: 901px) and (max-height: 800px) {
-  .term { flex-basis: 238px; }
-  .term .screen { padding-block: 6px; }
-  .term .card { padding: 2px 0; }
+@media (max-height: 880px), (max-width: 900px) {
+  .cube { --side: 250px; }
+  .cube .bar { height: 28px; padding: 3px; }
+  .term .screen { padding: 4px 9px; }
+  .term .card { gap: 8px; padding: 2px 0; }
+  .term .card svg { width: 44px; height: 44px; }
+  .term .fact { grid-template-columns: 7ch 1fr; }
+}
+@media (max-width: 900px) {
+  /* The cube rests on the picture, to the right of the face, so the headline follows the picture directly. */
+  .cube { align-self: flex-end; margin: calc(-28px - var(--side)) 20px 44px 0; }
 }
 @media (max-width: 600px) {
   /* Shorter phones get a shorter window, so it never covers the face. */
-  .term { --tall: clamp(87px, var(--screen) - 480px, 158px); width: 226px; font-size: 11px; line-height: 15px; }
-  .term .bar { height: 22px; padding: 4px; }
-  .term .bar span { line-height: 11px; padding: 0 8px; }
-  .term .screen { padding: 5px 8px; }
-  .term .card { gap: 10px; }
-  .term .card svg { width: 56px; height: 56px; }
+  .cube { --side: clamp(128px, var(--screen) - 480px, 172px); margin: calc(-22px - var(--side)) 8px 34px 0; perspective: 700px; }
+  .term, .side { font-size: 11px; line-height: 15px; }
+  .cube .bar { height: 22px; padding: 4px; }
+  .cube .bar span { line-height: 11px; padding: 0 8px; }
+  .term .screen { padding: 4px 6px; scrollbar-width: none; }
+  .term .card { gap: 6px; }
+  .term .card svg { width: 36px; height: 36px; }
+  .leaf-side i { background-size: 100px 116px; }
   .term .tap { position: relative; }
   .term .tap::after { content: ''; position: absolute; inset: -5px -6px; } /* easier to hit with a thumb */
   .term .line { height: 15px; }
@@ -405,7 +422,7 @@ html:not(.js) .term { display: none; }
 @media (min-width: 1560px) and (min-height: 1100px) {
   .hero { --print: 1000px; }
   .listener { width: 750px; height: 1000px; }
-  .term { flex-basis: 380px; }
+  .cube { --side: 380px; }
 }
 @media (min-width: 1700px) and (min-height: 1290px) {
   .hero { --print: 1200px; }
@@ -419,7 +436,7 @@ html:not(.js) .term { display: none; }
 @media (min-width: 901px) and (max-aspect-ratio: 1/1) and (min-height: 1200px) {
   .hero { min-height: calc(var(--screen) - var(--pad) - 64px); padding-top: 0; }
   .listener { width: auto; height: auto; }
-  .term { flex: none; height: 300px; width: 100%; }
+  .cube { --side: 340px; align-self: flex-end; margin: calc(-40px - var(--side)) 5% 56px 0; }
 }
 @container (min-width: 1100px) and (min-height: 620px) { .listener > div { --w: 900px; --h: 1200px; } }
 
